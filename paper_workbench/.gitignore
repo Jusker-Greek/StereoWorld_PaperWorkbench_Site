@@ -1,0 +1,4 @@
+# Local source files are kept for rebuilding the corpus but are too large for the website bundle.
+data/papers/*.pdf
+data/papers/*.txt
+data/papers.json

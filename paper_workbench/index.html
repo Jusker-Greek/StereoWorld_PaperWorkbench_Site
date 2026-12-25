@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stereo-XFactor Paper Workbench</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">STEREO-XFACTOR / PAPER WORKBENCH</p>
+      <h1>论文填空母版</h1>
+      <p class="subtitle">展开段落，选择句子，保存你的论文语言。</p>
+    </div>
+    <div class="top-actions">
+      <span id="saveStatus" class="status-pill">本地自动保存</span>
+      <button id="exportJson" class="button secondary">导出工作区</button>
+      <button id="exportMarkdown" class="button primary">导出 Obsidian Markdown</button>
+      <label class="button secondary file-button">导入工作区<input id="importJson" type="file" accept="application/json"></label>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar panel">
+      <div class="panel-heading">
+        <div>
+          <span class="section-kicker">MASTER OUTLINE</span>
+          <h2>论文结构</h2>
+        </div>
+        <span id="sectionCount" class="count-badge"></span>
+      </div>
+      <nav id="sectionNav" class="section-nav" aria-label="论文章节"></nav>
+      <div class="sidebar-footer">
+        <div class="mini-stat"><strong id="slotCount">0</strong><span>句子槽位</span></div>
+        <div class="mini-stat"><strong id="chosenCount">0</strong><span>已选择</span></div>
+        <div class="mini-stat"><strong id="corpusCount">0</strong><span>语料句子</span></div>
+        <div class="mini-stat"><strong id="paperCount">0</strong><span>原论文</span></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div id="outline" class="outline"></div>
+    </section>
+
+    <aside class="right-rail">
+      <section class="panel draft-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">LIVE DRAFT</span>
+            <h2>当前草稿</h2>
+          </div>
+          <button id="clearDraft" class="text-button">清空选择</button>
+        </div>
+        <div id="draftPreview" class="draft-preview"></div>
+      </section>
+
+      <section class="panel corpus-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">SENTENCE CORPUS</span>
+            <h2>论文语料库</h2>
+          </div>
+          <button id="addSentence" class="button tiny">收集句子</button>
+        </div>
+        <div class="corpus-tools">
+          <input id="corpusSearch" class="text-input" type="search" placeholder="搜索句子、主题或论文">
+          <select id="topicFilter" class="select-input"><option value="all">全部主题</option></select>
+          <select id="paperFilter" class="select-input"><option value="all">全部论文</option></select>
+        </div>
+        <div id="corpusResultMeta" class="corpus-result-meta"></div>
+        <div id="corpusList" class="corpus-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="collectDialog" class="modal">
+    <form method="dialog" id="collectForm">
+      <div class="modal-heading"><div><span class="section-kicker">ADD TO CORPUS</span><h2>收集一句好句子</h2></div><button value="cancel" class="close-button">×</button></div>
+      <label>句子<textarea id="newSentence" required rows="4" placeholder="粘贴原句或你的改写句"></textarea></label>
+      <label>中文备注<textarea id="newTranslation" rows="3" placeholder="可选。写下你希望如何模仿或改写"></textarea></label>
+      <div class="form-grid"><label>主题<input id="newTopic" required placeholder="例如：研究动机"></label><label>论文或来源<input id="newPaper" placeholder="例如：Monodepth2"></label></div>
+      <label>来源链接<input id="newSourceUrl" type="url" placeholder="https://..."></label>
+      <div class="modal-actions"><button value="cancel" class="button secondary">取消</button><button id="saveSentence" value="default" class="button primary">加入语料库</button></div>
+    </form>
+  </dialog>
+
+  <script src="data/paper_template.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
